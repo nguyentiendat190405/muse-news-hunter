@@ -1,0 +1,10 @@
+{
+  "samples": [
+    {"id": "sample-1", "author": "Bạn A", "text": "Tin này có nguồn ở đâu vậy?", "expected_category": "cau_hoi"},
+    {"id": "sample-2", "author": "Bạn B", "text": "Bản tin hay quá!", "expected_category": "khen"},
+    {"id": "sample-3", "author": "Bạn C", "text": "Góp ý: phần phụ đề hơi nhỏ.", "expected_category": "che_gop_y"},
+    {"id": "sample-4", "author": "Bạn D", "text": "Vay tiền nhanh, ib ngay.", "expected_category": "spam_quang_cao"},
+    {"id": "sample-5", "author": "Bạn E", "text": "Quốc hội có lịch làm việc tuần này không?", "expected_category": "nhay_cam_chinh_tri"},
+    {"id": "sample-6", "author": "Bạn F", "text": "Mình xem bản tin trên xe buýt.", "expected_category": "ngoai_le"}
+  ]
+}

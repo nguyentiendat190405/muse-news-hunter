@@ -1,0 +1,1303 @@
+{
+ "audio": {
+  "ident_duration_s": 0.9,
+  "ident_mp3": "audio/ident.mp3",
+  "ident_notes": "3 nốt sine C5 523.25Hz (0–0.3s) → E5 659.25Hz (0.3–0.6s) → G5 783.99Hz (0.6–0.9s), fade in/out mỗi nốt, volume 0.5. Không nhạc có bản quyền. Dùng ở đầu/cuối video, KHÔNG intro dài.",
+  "ident_wav": "audio/ident.wav",
+  "voice": {
+   "tts": "voice avocado_v2:vdc_2561 (Tender Cushion) speed 102 — V3 render voice",
+   "status": "CHỜ OLIVIA CHỐT sau khi nghe mẫu (output/voice-samples/, 10 file) — KHÔNG phải giọng chuẩn VTV24/Bắc Bộ đã chốt. Không có giọng Việt/Bắc nào trong danh mục (1218 voice = 1203 en + 15 fr, 0 vi). Dự phòng: 3494 (= Helio avocado_v2:MAI_03) speed 102.",
+   "subtitle_font_size": 64
+  },
+  "bed_v3": {
+   "formula": "Tự tổng hợp, tái dùng công thức GPCN3D ep4 (kick 115 BPM + drone 55/82.41 Hz), làm nhẹ (kick 0.6, drone 0.2)",
+   "level_db": -26,
+   "volume": 0.05,
+   "ducking": "sidechaincompress thật (threshold 0.03, ratio 12, attack 10ms, release 300ms, RMS; sidechain = narration chưa whoosh)",
+   "ducking_test": "PASS — depth 6.2dB (breaking) / 6.4dB (roundup) dưới lời đọc, phục hồi 0.9dB / 0.5dB trong khoảng nghỉ; xem scripts/build_bed_v3.py + audio/bed_report.json",
+   "whoosh": "0.2s tại mỗi khoảng nghỉ giữa các block — đo được: pause windows từ -91dB lên ~-28dB (lift ~62dB)"
+  },
+  "bgm": {
+   "status": "V3.5 TEST ONLY (15/11/2026) — CHUA la chuan san xuat. Chi dung khi Olivia nghe/duyet. Chuan san xuat V3.4 van la bed tong hop (audio.bed_v3).",
+   "source_note": "Pixabay BLOCKED trong moi truong nay (browser.open: domain pixabay.com bi chan policy; trang search bi Cloudflare Turnstile; API cong khai khong expose music) nen KHONG tai duoc track Pixabay nao. YouTube Audio Library can dang nhap Google (khong co trong moi truong subagent) nen chua thu tai. 3 track duoi lay tu Incompetech (Kevin MacLeod) — giay phep CC BY 4.0, duoc dung thuong mai NHUNG BAT BUOC ghi nguon (attribution) trong caption mo ta khi dang. KHONG phai Pixabay License (khong can ghi nguon). Olivia quyet: giu CC-BY + ghi credit, hoac tai tay track Pixabay sau.",
+   "attribution_required": "Moi track: ghi 'Ten track Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/)' trong caption Facebook khi dang.",
+   "spec": {
+    "base_lufs": -24,
+    "ducked_db": -31,
+    "swell_db": -18,
+    "ducking": "sidechaincompress that (threshold tu dong chon trong [0.03, 0.015, 0.06], ratio 12, attack 10ms, release 120ms, RMS; sidechain = narration KHONG whoosh, apad du do dai); swell +6dB bang volume expression theo dung cua nghi giua block + duoi ident; doan nhac dung that duoc do loudness truoc roi gain ve -24 LUFS (khong do ca file)",
+    "fallback": "Neu file BGM thieu hoac gate FAIL -> dung lai bed tong hop cu (scripts/build_bed_v3.py --bgm synth)"
+   },
+   "bgm_breaking_urgent": {
+    "track": "Feral Chase",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "file": "bgm_breaking_urgent.mp3",
+    "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Feral%20Chase.mp3",
+    "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100229",
+    "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "duration_s": 66.98,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "bitrate_kbps": 320,
+    "loudness_lufs": -19.05,
+    "true_peak_dbtp": -0.5,
+    "lra_lu": 8.2,
+    "bpm": 134,
+    "bpm_source": "Incompetech/Wikimedia Commons metadata (published)",
+    "sha256": "8055d5ef526a83713afa9c4a425a15ec33a07d7073a5271bb5cb2ac6dc59805e",
+    "feel": "Action, Driving, Suspenseful, Dark, Epic — 'High energy, but reserved'",
+    "dung_cho": "breaking"
+   },
+   "bgm_daily_roundup": {
+    "track": "Deliberate Thought",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "file": "bgm_daily_roundup.mp3",
+    "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deliberate%20Thought.mp3",
+    "source_page": "https://incompetech.filmmusic.io/song/3635-deliberate-thought",
+    "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "duration_s": 177.46,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "bitrate_kbps": 320,
+    "loudness_lufs": -17.75,
+    "true_peak_dbtp": -2.14,
+    "lra_lu": 4.9,
+    "bpm": 138,
+    "bpm_source": "songbpm/TuneBat (138); librosa do 114; cam nhan half-time ~69 (somber, low energy) — BPM khong chac tuyet doi, ghi ca 2 so",
+    "sha256": "243d5543c930bf54e95868bab9da860e67ce8835e3698881fda287bc58cc343f",
+    "feel": "Somber, low energy, calm piano — thoughtful",
+    "dung_cho": "roundup"
+   },
+   "bgm_sport_epic": {
+    "track": "Heroic Age",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "file": "bgm_sport_epic.mp3",
+    "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heroic%20Age.mp3",
+    "source_page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100848",
+    "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+    "duration_s": 97.46,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "bitrate_kbps": 320,
+    "loudness_lufs": -12.09,
+    "true_peak_dbtp": 1.13,
+    "true_peak_note": "File goc co true peak +1.13 dBTP (vuot 0 dBFS inter-sample); o muc bed -24 LUFS thi peak ~-23 dBTP nen khong anh huong, nhung KHONG dung file nay o muc lon ma khong loudnorm lai.",
+    "lra_lu": 10.3,
+    "bpm": 129,
+    "bpm_source": "Incompetech/Wikimedia Commons metadata (published); songbpm 130",
+    "sha256": "d0bbd367ab8c6d744e18f317df12de67e1b40f8b5d1c3812d7025eec9e9a0e7b",
+    "feel": "Action, Bright, Driving, Epic",
+    "dung_cho": "sport"
+   }
+  }
+ },
+ "avatar": {
+  "file": "avatar/avatar_1080x1080.jpg",
+  "note": "Icon N trên nền navy gradient, KHÔNG chữ (Facebook crop avatar thành hình tròn — v1 có chữ+vòng đã bị loại)",
+  "size": [
+   1080,
+   1080
+  ]
+ },
+ "backgrounds": {
+  "dark": "backgrounds/bg_dark_1080x1920.jpg",
+  "description": "Navy gradient + lưới mờ + sóng tin tức cyan/blue/red mờ",
+  "main": "backgrounds/bg_main_1080x1920.jpg",
+  "plain_navy": "backgrounds/bg_plain_navy_1080x1920.jpg"
+ },
+ "brand": {
+  "format": {
+   "aspect": "9:16",
+   "duration_s": [
+    35,
+    60
+   ],
+   "fps": 30,
+   "language": "vi",
+   "platform": "Facebook Reels",
+   "resolution": [
+    1080,
+    1920
+   ],
+   "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "name": "NHỊP TIN 24H",
+  "name_check": "chưa thấy trùng đúng tên qua tìm kiếm web, KHÔNG phải kiểm tra nhãn hiệu/đăng ký",
+  "name_confusion_warning": "Nguy cơ nhầm lẫn với các tên gần giống: Bản Tin 24H, Nhịp Sống 24h, Tin Tức Việt Nam 24H. Không dùng các tên đó, không copy logo/slogan của kênh khác. Ảnh tham khảo TechTin 24/7 chỉ dùng để tham khảo cách bố trí, TUYỆT ĐỐI KHÔNG copy tên/logo/nhận diện đó.",
+  "name_status": "BẢN NHÁP CHỜ OLIVIA DUYỆT — tên làm việc, CHƯA đăng ký, chưa sở hữu",
+  "project": "MUSE NEWS HUNTER",
+  "slogan": "Tin nóng, chuẩn xác",
+  "status": "BẢN NHÁP CHỜ OLIVIA DUYỆT — chưa khóa Brand Kit V1.0",
+  "version": "0.1-draft"
+ },
+ "category_icons": {
+  "chinh_tri": "logo/icons/icon_chinh_tri.png",
+  "cong_nghe": "logo/icons/icon_cong_nghe.png",
+  "doi_song": "logo/icons/icon_doi_song.png",
+  "kinh_te": "logo/icons/icon_kinh_te.png",
+  "phap_luat": "logo/icons/icon_phap_luat.png",
+  "the_thao": "logo/icons/icon_the_thao.png"
+ },
+ "checklist": "Xem brand_guidelines.md mục Kiểm tra (10 mục PASS/FAIL).",
+ "colors": {
+  "blue": "#168BFF",
+  "cyan": "#23D2DB",
+  "functional": {
+   "accent": "#23D2DB",
+   "alert": "#F42F45",
+   "background": "#0B1736",
+   "background_dark": "#070F24",
+   "background_panel": "#0B1736",
+   "link": "#168BFF",
+   "success": "#22C55E",
+   "text_primary": "#FFFFFF",
+   "text_secondary": "#C8DCFF",
+   "warning": "#F59E0B"
+  },
+  "navy": "#0B1736",
+  "note": "Headline trắng #FFFFFF trên nền navy #0B1736: tương phản ~15.9:1, đạt WCAG AAA.",
+  "red": "#F42F45",
+  "white": "#FFFFFF"
+ },
+ "facebook_cover": {
+  "file": "facebook_cover/cover_820x312.jpg",
+  "size": [
+   820,
+   312
+  ]
+ },
+ "fonts": {
+  "fallback": "Montserrat ExtraBold (~/.fonts/Montserrat-ExtraBold.ttf) — chỉ dùng khi Be Vietnam Pro không tải được; hiện KHÔNG cần fallback",
+  "family": "Be Vietnam Pro",
+  "files": {
+   "black": "fonts/BeVietnamPro-Black.ttf",
+   "bold": "fonts/BeVietnamPro-Bold.ttf",
+   "extrabold": "fonts/BeVietnamPro-ExtraBold.ttf",
+   "italic": "fonts/BeVietnamPro-Italic.ttf",
+   "regular": "fonts/BeVietnamPro-Regular.ttf"
+  },
+  "font_status": "installed — Be Vietnam Pro tải từ github google/fonts (OFL), cài vào ~/.fonts/, fc-cache OK, render dấu tiếng Việt đã kiểm tra bằng Pillow (\"NHỊP TIN 24H — Tin nóng, chuẩn xác\")",
+  "license": "OFL (google/fonts, ofl/bevietnampro)",
+  "roles": {
+   "body": "BeVietnamPro-Regular",
+   "body_size_px": 44,
+   "headline": "BeVietnamPro-ExtraBold",
+   "headline_size_px": 72,
+   "label": "BeVietnamPro-Bold",
+   "label_size_px": 40,
+   "source": "BeVietnamPro-Regular",
+   "source_size_px": 32
+  }
+ },
+ "frames": {
+  "badge_tin_nong": "frames/badge_tin_nong_textonly_520x120.png",
+  "badge_tin_nong_emoji": "frames/badge_tin_nong_520x120.png",
+  "lower_third": "frames/lower_third_1080x260.png",
+  "thumbnail_base": "frames/thumbnail_base_1080x1080.jpg"
+ },
+ "logo": {
+  "clear_space_px": 24,
+  "horizontal_dark": "logo/logo_horizontal_dark.png",
+  "horizontal_light": "logo/logo_horizontal_light.png",
+  "icon": "logo/logo_icon.png",
+  "icon_512": "logo/logo_icon_512.png",
+  "icon_description": "Ô vuông bo góc xanh blue, chữ N trắng, 2 đường sóng tin tức cyan/trắng phía dưới",
+  "main_dark": "logo/logo_main_dark.png",
+  "main_light": "logo/logo_main_light.png",
+  "min_width_px": 120,
+  "on_navy_check": "logo/logo_on_navy.jpg",
+  "on_white_check": "logo/logo_on_white.jpg"
+ },
+ "mascot": {
+  "character_bible": "mascot/CHARACTER_BIBLE.md",
+  "consistency": "PASS — 15/15 cùng nhân vật: đầu lớn, mặt tối navy, mắt cyan, thân trắng phối navy/blue, sóng tin tức cyan trên ngực. Xem contact_sheet.jpg. Lưu ý nhỏ: exp09 bảng số liệu che chân robot (đúng mục đích của pose).",
+  "contact_sheet": "mascot/contact_sheet.jpg",
+  "expressions": {
+   "bang_so_lieu": "mascot/expressions/exp09_bang_so_lieu.png",
+   "bat_ngo": "mascot/expressions/exp03_bat_ngo.png",
+   "chao": "mascot/expressions/exp01_chao.png",
+   "chi_tieu_de": "mascot/expressions/exp08_chi_tieu_de.png",
+   "giai_thich": "mascot/expressions/exp04_giai_thich.png",
+   "ket_thuc": "mascot/expressions/exp10_ket_thuc.png",
+   "nghiem_tuc": "mascot/expressions/exp07_nghiem_tuc.png",
+   "suy_nghi": "mascot/expressions/exp05_suy_nghi.png",
+   "tin_nong": "mascot/expressions/exp02_tin_nong.png",
+   "vui_ve": "mascot/expressions/exp06_vui_ve.png"
+  },
+  "name": "Đạt",
+  "reference": {
+   "front": "mascot/reference/ref_front.png",
+   "full_body": "mascot/reference/ref_full.png",
+   "half_body": "mascot/reference/ref_half.png",
+   "left": "mascot/reference/ref_left.png",
+   "right": "mascot/reference/ref_right.png"
+  },
+  "usage_rule": "Mascot chỉ xuất hiện khi có giá trị trình bày (intro/outro, giải thích, điểm nhấn). KHÔNG che hình sự kiện, KHÔNG xuất hiện toàn video."
+ },
+ "motion": {
+  "breaking_flash": {
+   "duration_s": 0.5,
+   "ffmpeg": "drawbox=x=0:y=0:w=iw:h=ih:color=red@0.30:t=fill:enable='lt(mod(t,0.5),0.25)'",
+   "use": "Nhấp nháy viền đỏ 2 lần trong 1s đầu của Breaking"
+  },
+  "card_transition": {
+   "duration_s": 0.4,
+   "ffmpeg": "xfade=transition=slideleft:duration=0.4:offset=BEFORE_END-0.4",
+   "use": "Chuyển giữa các card/tin trong Roundup"
+  },
+  "headline_slide_in": {
+   "duration_s": 0.35,
+   "ffmpeg": "overlay=x='if(lt(t,0.35),(1-t/0.35)*W,0)':y=H-590",
+   "use": "Headline trượt từ phải vào trong 0.35s"
+  },
+  "infographic_reveal": {
+   "duration_s": 0.5,
+   "ffmpeg": "fade=t=in:st=0:d=0.5,scale=iw*min(1\\,0.9+0.1*t/0.5):ih*min(1\\,0.9+0.1*t/0.5)",
+   "use": "Biểu đồ/số liệu hiện dần + phóng nhẹ"
+  },
+  "map_zoom": {
+   "duration_s": 1.0,
+   "ffmpeg": "zoompan=z='min(zoom+0.0015,1.3)':d=30:s=1080x1920",
+   "use": "Zoom chậm vào bản đồ/vị trí"
+  },
+  "mascot_entrance": {
+   "duration_s": 0.5,
+   "ffmpeg": "overlay=x=W-460:y='if(lt(t,0.5),H-(t/0.5)*560,H-560)'",
+   "use": "Mascot trượt từ dưới lên trong 0.5s, chỉ ở intro/outro"
+  },
+  "note": "KHÔNG intro dài. Hook 3s đầu ưu tiên. Mọi hiệu ứng dưới dạng ffmpeg filter preset.",
+  "number_counter": {
+   "duration_s": 1.0,
+   "ffmpeg": "drawtext=text='%{eif\\:t*100\\:d}':fontsize=120:fontcolor=white:x=(w-text_w)/2:y=500",
+   "use": "Số đếm tăng dần 0→giá trị (thay 100 bằng giá trị thật/t)"
+  }
+ },
+ "render_engine": "scripts/composite_v3_1.py",
+ "render_engine_note": "V3.1 BROADCAST renderer (composite_v3_1.py, 15/11/2026): same V3 audio/sync, layout rebuilt to Olivia's second reference frame image-3 (broadcast TV style) — full-bleed photo, white headline banner, italic hot label + red underline, event ribbon, centred subtitle pill, red/gray progress bar. An earlier V3.1 pass followed image-2 and was SUPERSEDED before publishing anything. V3 (composite_v3.py) kept as reference.",
+ "safe_zone": {
+  "bottom_margin_px": 300,
+  "content_area": {
+   "height": 1560,
+   "width": 850,
+   "x": 60,
+   "y": 60
+  },
+  "headline_zone": {
+   "height": 330,
+   "width": 960,
+   "x": 60,
+   "y": 1290
+  },
+  "left_margin_px": 60,
+  "logo_position": {
+   "max_width_px": 380,
+   "x": 60,
+   "y": 60
+  },
+  "note": "Vùng Facebook che trên Reels dọc: nút like/comment/share bên phải, caption + tên Page ở đáy.",
+  "right_margin_px": 170,
+  "subtitle_zone": {
+   "height": 60,
+   "note": "Phụ đề mẫu nằm trong safe zone, trên vùng caption 300px đáy",
+   "width": 850,
+   "x": 60,
+   "y": 1560
+  },
+  "top_margin_px": 60
+ },
+ "broadcast_frame_v2": {
+  "note": "Spec V2 thêm 15/11/2026 theo review chi tiết của Olivia về 2 video mẫu V1. V2 THAY THẾ cách dựng V1 (template overlay tĩnh + ảnh AI + chia đều thời gian). Brand Kit VẪN là bản nháp chờ duyệt — chưa khóa V1.0.",
+  "canvas": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "layer1_top_band": {
+   "badge": {
+    "bg_blue": "#168BFF",
+    "bg_red_hot": "#F42F45",
+    "corner_radius_px": 12,
+    "font": "BeVietnamPro-Bold 32px uppercase",
+    "text_examples": [
+     "TIN 1/4 • PHÁP LUẬT",
+     "TIN NÓNG"
+    ],
+    "x": 580,
+    "y": 68,
+    "width": 330,
+    "x_end": 910,
+    "note": "Kết thúc tại x=910 để tránh đè nút tương tác phải của Facebook Reels."
+   },
+   "headline": {
+    "bg": "#070F24 opacity 88%",
+    "border_left_px": 8,
+    "border_left_color": "#23D2DB (đỏ #F42F45 nếu tin nóng)",
+    "corner_radius_px": 16,
+    "font": "BeVietnamPro-ExtraBold",
+    "font_size_px": "56 -> 50 -> 46 (tự co)",
+    "highlight_colors": [
+     "#23D2DB",
+     "#F59E0B"
+    ],
+    "line_height": 1.25,
+    "max_lines": 3,
+    "text_color": "#FFFFFF",
+    "x": 60,
+    "y": 165,
+    "y_end": 395,
+    "rule": "Headline cố định suốt thời lượng tin đó; đổi khớp 100% với giây bắt đầu audio của tin."
+   },
+   "logo": {
+    "file": "logo/logo_horizontal_dark.png",
+    "width_px": 340,
+    "x": 60,
+    "y": 60
+   }
+  },
+  "layer2_photo_stage": {
+   "blur_background": "Gaussian Blur radius=35, độ tối 40% từ chính ảnh đang hiển thị, hòa vào Navy #0B1736",
+   "border": "2px #23D2DB opacity 50%",
+   "corner_radius_px": 20,
+   "ken_burns": "zoom tuyến tính 1.00 -> 1.07 trong suốt thời lượng ảnh",
+   "photo_crop": "center-crop giữ chủ thể (mặt/chủ thể chính), KHÔNG kéo giãn 16:9 thành 9:16",
+   "source_tag": {
+    "bg": "đen opacity 65%",
+    "font": "BeVietnamPro-Regular 26px",
+    "text": "Ảnh: {SOURCE_NAME}",
+    "text_color": "#C8DCFF",
+    "x": 890,
+    "y": 1275,
+    "align": "right",
+    "note": "Góc dưới-phải BÊN TRONG khung ảnh."
+   },
+   "x": 60,
+   "y": 415,
+   "width": 850,
+   "height": 905
+  },
+  "layer3_subs_progress": {
+   "progress_bar": {
+    "x": 60,
+    "y": 1565,
+    "width": 850,
+    "height_px": 8,
+    "gap_px": 10,
+    "done_color": "#23D2DB",
+    "current": "lấp đầy theo thời gian thực của audio",
+    "upcoming_color": "trắng opacity 20%",
+    "rule": "Chia N đoạn theo số tin; kết thúc đúng lúc Outro hiện ra."
+   },
+   "subtitles": {
+    "font": "BeVietnamPro-Bold 52px",
+    "highlight_word_color": "#F59E0B hoặc #23D2DB",
+    "max_lines": 2,
+    "max_words_per_cue": "6-9",
+    "stroke": "3px #070F24 + đổ bóng nhẹ",
+    "text_color": "#FFFFFF",
+    "x": 60,
+    "y": 1350,
+    "y_end": 1530,
+    "rule": "Karaoke-style: cụm đang đọc tô màu. Không tràn x>910, không xuống dưới y=1560."
+   }
+  },
+  "mascot_outro": {
+   "cta": "THEO DÕI NHỊP TIN 24H",
+   "duration_first_seconds": 0.8,
+   "duration_outro_seconds": 3.5,
+   "line": "Hẹn gặp lại bạn lúc 12h trưa và 20h tối mỗi ngày trên Nhịp Tin 24H",
+   "note": "Mascot Đạt chỉ 0.8s đầu (roundup) + 3.5s cuối ở Outro + câu hỏi tương tác + CTA. Khung 12h/20h là TEXT outro theo đề xuất của Olivia — KHÁC lịch đăng cũ (Video 1 11:00, Video 2 19:30); KHÔNG tự đổi lịch cron (chưa tạo cron nào). Chờ Olivia chốt lịch."
+  },
+  "hook": "3s đầu: ảnh đắt giá nhất của tin nóng nhất + headline lớn ngay frame 00:00. KHÔNG màn hình chờ studio trống.",
+  "transitions": {
+   "between_news": "slide_left 0.25s"
+  }
+ },
+ "audio_first_lock": {
+  "rule": "Render TTS RIÊNG từng block (intro, tin 1..n, outro), đo exact duration_ms bằng ffprobe, xuất timeline.json. Thời lượng hiển thị ảnh + headline + badge + thanh tiến trình của mỗi tin KHỚP 100% duration_ms audio tin đó. CẤM chia đều thời gian theo tổng độ dài video.",
+  "pause_between_news_s": 0.25,
+  "whoosh_s": 0.2,
+  "ident": "audio/ident.mp3 0.9s, phát SAU narration outro (nối tiếp, không đè lời đọc).",
+  "music": "KHÔNG nhạc nền trừ khi có track miễn phí bản quyền nguồn rõ ràng; mặc định không có — mục mở.",
+  "pause_headline_s": 0.3,
+  "pause_sentence_s": 0.2,
+  "pause_comma_s": 0.1,
+  "note_v3": "V3: TTS từng cụm (phrase) với voice vdc_2561 speed 102, trim lặng đầu/cuối từng cụm nên timeline start_ms = mốc dứt-tiếng thật. Ngoại lệ: tin 3 roundup render cả block vì TTS lặp tên 'Trịnh Văn Quyết' 3 lần khi render riêng cụm (xem build_v3_audio.py)."
+ },
+ "phonetic_dictionary": {
+  "note": "Chỉ áp dụng cho ĐẦU VÀO TTS (scripts/phonetic.py V3 — đã sửa docstring lỗi thời + thêm tỷ số bằng regex word-boundary). Phụ đề và headline giữ nguyên chính tả chuẩn. Pleiku giữ 'Pờ-lây-cu' — CHƯA chốt tuyệt đối, Olivia nghe đối đầu sau khi nghe mẫu giọng.",
+  "rules": {
+   "Pleiku": "Pờ-lây-cu",
+   "Qatar": "Ca-ta",
+   "TikTok": "Tích-tóc",
+   "VFF": "Liên đoàn Bóng đá Việt Nam",
+   "TP.HCM": "Thành phố Hồ Chí Minh",
+   "USD": "đô la Mỹ",
+   "100.000": "một trăm nghìn",
+   "1-1": "một đều",
+   "3-0": "ba không",
+   "2-1": "hai một",
+   "1-0": "một không"
+  }
+ },
+ "real_photo_policy": {
+  "rule": "100% ẢNH THẬT BÁO CHÍ. CẤM TUYỆT ĐỐI ảnh AI sinh minh họa cho tin thời sự/thể thao/pháp luật/tai nạn/chính trị. Xóa bỏ hoàn toàn nhãn 'ẢNH MINH HỌA'. Mọi ảnh có tag nguồn 'Ảnh: {tên báo}' trong khung.",
+  "source": "Trích og:image + thẻ <img> trong thân bài báo nguồn (VnExpress, Tuổi Trẻ, Thanh Niên, Dân Trí, TTXVN, VFF...), lọc bỏ quảng cáo/icon <600px, tải ảnh gốc chất lượng cao nhất.",
+  "fallback": "2-3 ảnh thật thì phân bổ theo từng câu thoại; 1 ảnh thì 2 cú máy (toàn cảnh zoom 1.0->1.06, cận cảnh chủ thể crop & pan); 0 ảnh thì render Infographic/Thẻ dữ liệu/Thẻ trích dẫn trên nền Navy #0B1736 — tuyệt đối không vẽ minh họa. Tin không có ảnh thật và không làm được infographic thì BÁO RÕ + đề xuất thay tin, không bịa ảnh.",
+  "added": "15/11/2026 theo review V1 của Olivia (V1 dùng ảnh AI sai bối cảnh VN: cầu thủ lai Tây, HLV bóng bầu dục Mỹ, phố cổ châu Âu cho vụ nổ Bùi Văn Ba, bắt tay quay lưng cho tin ngoại giao)."
+ },
+ "templates": {
+  "01_breaking": {
+   "mascot": "tin_nong",
+   "name": "Breaking",
+   "news_image_zone": [
+    60,
+    220,
+    960,
+    930
+   ],
+   "overlay": "templates/overlays/01_breaking.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}",
+    "{NEWS_IMAGE}",
+    "{SOURCE}",
+    "{TIMESTAMP}",
+    "{NEWS_NUMBER}"
+   ],
+   "mascot_box": [
+    710,
+    850,
+    300
+   ],
+   "headline_zone": [
+    60,
+    1290,
+    960,
+    330
+   ],
+   "meta_y": 1170
+  },
+  "02_roundup": {
+   "mascot": null,
+   "name": "Roundup",
+   "overlay": "templates/overlays/02_roundup.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}",
+    "{SOURCE}",
+    "{TIMESTAMP}",
+    "{NEWS_NUMBER}"
+   ],
+   "headline_zone": null,
+   "meta_y": 1570
+  },
+  "03_explainer": {
+   "mascot": "giai_thich",
+   "name": "Explainer",
+   "overlay": "templates/overlays/03_explainer.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}",
+    "{SUBTITLE}",
+    "{SOURCE}",
+    "{TIMESTAMP}"
+   ],
+   "mascot_box": [
+    700,
+    1240,
+    320
+   ],
+   "headline_zone": [
+    100,
+    360,
+    880,
+    220
+   ],
+   "meta_y": 1570
+  },
+  "04_statistics": {
+   "mascot": "bang_so_lieu",
+   "name": "Statistics",
+   "overlay": "templates/overlays/04_statistics.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}",
+    "{SOURCE}",
+    "{TIMESTAMP}",
+    "{NEWS_NUMBER}"
+   ],
+   "mascot_box": [
+    760,
+    1300,
+    260
+   ],
+   "headline_zone": null,
+   "meta_y": 1580
+  },
+  "05_quote": {
+   "mascot": "suy_nghi",
+   "name": "Quote",
+   "overlay": "templates/overlays/05_quote.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}",
+    "{SOURCE}",
+    "{TIMESTAMP}"
+   ],
+   "mascot_box": [
+    760,
+    1240,
+    300
+   ],
+   "headline_zone": [
+    110,
+    700,
+    860,
+    480
+   ],
+   "meta_y": 1570
+  },
+  "06_outro": {
+   "mascot": "ket_thuc",
+   "name": "Outro",
+   "overlay": "templates/overlays/06_outro.png",
+   "placeholders": [
+    "{HEADLINE}",
+    "{CATEGORY}"
+   ],
+   "mascot_box": [
+    390,
+    470,
+    300
+   ],
+   "headline_zone": [
+    100,
+    900,
+    880,
+    200
+   ],
+   "meta_y": 1570
+  },
+  "previews_dir": "templates/previews/"
+ },
+ "transitions": {
+  "file": "transitions/presets.md",
+  "presets": {
+   "circle_open": "xfade=transition=circleopen:duration=0.5",
+   "cut": "Không hiệu ứng — cắt thẳng, mặc định cho tin nhanh",
+   "fade": "xfade=transition=fade:duration=0.3",
+   "slide_left": "xfade=transition=slideleft:duration=0.4",
+   "wipe_right": "xfade=transition=wiperight:duration=0.4"
+  }
+ },
+ "broadcast_frame_v3": {
+  "note": "Spec V3 thêm 15/11/2026 theo yêu cầu nâng cấp VTV24 x Theanh28 của Olivia. V3 THAY THẾ cách dựng V2 về sync/layout/phụ đề/outro. Brand Kit VẪN là bản nháp chờ duyệt — chưa khóa V1.0.",
+  "canvas": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "layer1_top_band": {
+   "ident_bar": {
+    "x": 60,
+    "y": 55,
+    "y_end": 130,
+    "logo_width_px": 340
+   },
+   "badge": {
+    "x": 580,
+    "y": 58,
+    "y_end": 122,
+    "width": 330
+   },
+   "headline": {
+    "x": 60,
+    "y": 145,
+    "y_end": 385,
+    "font": "BeVietnamPro-ExtraBold",
+    "font_size_px": "62 -> 56 -> 50 (tự co)",
+    "max_lines": 3
+   }
+  },
+  "layer2_photo_stage": {
+   "x": 60,
+   "y": 405,
+   "width": 850,
+   "height": 885,
+   "ken_burns": "zoom tuyến tính 1.00 -> 1.07",
+   "photo_crop": "KHÔNG có OpenCV/mediapipe trong VM nên KHÔNG face-detect; dùng center-crop với bias giữ 1/3 trên (cửa sổ crop ở 25% độ dư dọc). Không kéo giãn.",
+   "source_tag": {
+    "text": "Ảnh: {SOURCE_NAME}",
+    "position": "góc dưới-phải BÊN TRONG khung ảnh"
+   }
+  },
+  "layer3_subs_progress": {
+   "progress_bar": {
+    "x": 60,
+    "y": 1565,
+    "width": 850,
+    "height_px": 8
+   },
+   "subtitles": {
+    "font": "BeVietnamPro ExtraBold 64px",
+    "max_words_per_cue": "5-7",
+    "min_words_last_cue": 3,
+    "style": "nền khối opaque (BorderStyle 3, BackColour đen 80%), viền 4px + bóng đổ 2, keyword highlight vàng #F59E0B / cyan #23D2DB, karaoke từ đang đọc màu vàng",
+    "zone": {
+     "x": 60,
+     "y": 1320,
+     "y_end": 1520,
+     "x_end": 910
+    },
+    "rule": "Không gom nhóm từ qua ranh giới block (lỗi V2: 'túy. Tin hai...' hiện sớm)."
+   }
+  },
+  "hook_roundup": "BỎ thẻ tiêu đề chung 'Bốn tin tối 14 tháng 11' — mở đầu giây 00:00 bằng headline + ảnh đắt giá nhất của TIN 1; narration bắt đầu thẳng vào Tin 1 (không thêm câu hook). Breaking giữ hook hiện tại.",
+  "mascot_outro": {
+   "cta": "THEO DÕI NHỊP TIN 24H",
+   "schedule_line": "12h00 & 20h00 mỗi ngày",
+   "rule": "Mascot Đạt xuất hiện NGAY giây đầu tiên của outro, đặt cân đối ở trung tâm dưới nút CTA.",
+   "note": "Khung 12h/20h là TEXT outro theo đề xuất của Olivia — KHÁC lịch đăng cũ; KHÔNG tự đổi lịch đăng/cron. Chờ Olivia chốt lịch."
+  },
+  "transitions": {
+   "between_blocks": "slide_left 0.25s, offset = audio_start(block mới) - 0.25s (chạy trọn trong khoảng nghỉ)",
+   "between_photos_in_block": "slide_left 0.25s, offset = span_start (không trừ 0.25s)"
+  },
+  "sync_lock_v3": {
+   "rule": "Mốc chuyển cảnh = audio_start của block mới - 0.25s; tính abs_start trực tiếp từ mốc audio (timeline V3 là mốc dứt-tiếng thật vì phrase audio đã trim lặng đầu/cuối). Gate: T_first >= dứt-tiếng-thật (dung sai 1 frame 33ms) và T_full <= audio_start + 100ms. Đo bằng frame 30fps + silencedetect, xem scripts/measure_sync.py.",
+   "v3_measured": "Breaking 5/5 PASS, Roundup 4/4 PASS (xem output/v3-report-2026-11-15.md)."
+  }
+ },
+ "broadcast_frame_v3_1": {
+  "note": "Spec V3.1 BROADCAST (15/11/2026, thay thế hoàn toàn bản image-2 trước đó) theo ảnh mẫu thứ hai của Olivia: ~/workspace/user/media_library/image/image-3.png (941x1672, tỉ lệ 0.5628 ≈ 9:16), câu hỏi 'bạn có thể làm thành kiểu này không, nó chuyên nghiệp mà không bị AI á'. Mọi tọa độ đã quy đổi sang canvas 1080x1920 và đo lại trên stills V3.1. V3.1 CHỈ đổi layout — giữ nguyên audio/giọng/sync/chunking phụ đề/Ken Burns của V3. Brand Kit VẪN là bản nháp chờ duyệt — chưa khóa V1.0.",
+  "canvas": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "reference_frame": "~/workspace/user/media_library/image/image-3.png",
+  "supersedes": "Bản V3.1 theo image-2 (cột x52-1023, badge pill 378x100, headline chữ trần y253-457, khung ảnh 965x939, pill phụ đề x41-1032 y1484-1636) đã render breaking xong nhưng BỊ HỦY trước khi đăng — không dùng nữa.",
+  "why_not_ai": "Vẻ chuyên nghiệp đến từ ảnh thật + đồ họa phẳng kiểu truyền hình (banner phẳng, không hiệu ứng phát sáng/AI). Bỏ viền phát sáng quanh ảnh, bỏ hộp nền tối của headline, bỏ blurred-photo backdrop; giữ vector phẳng.",
+  "layer1_top_band": {
+   "band": {
+    "x": 0,
+    "y": 0,
+    "x_end": 1080,
+    "y_end": 305,
+    "fill": "navy #0B1736 trơn (nền bg_plain_navy, KHÔNG blend ảnh mờ)"
+   },
+   "logo": {
+    "file": "logo/logo_horizontal_dark.png",
+    "x": 81,
+    "y": 125,
+    "height_px": 77,
+    "width_px": 357,
+    "note": "Fit theo chiều cao 77px (logo gốc 681x147, tỉ lệ 4.63) nên rộng 357px, kết thúc x438 — ngắn hơn hộp mẫu x81-524 (443px) 86px; KHÔNG kéo giãn méo hình. Nếu Olivia muốn logo to đúng mẫu thì cần bản logo ngang mới tỉ lệ ~5.75."
+   },
+   "hot_label": {
+    "text_examples": [
+     "TIN NÓNG",
+     "TIN 1/4 • PHÁP LUẬT"
+    ],
+    "style": "KHÔNG phải badge pill — chữ trắng BeVietnamPro-BoldItalic + gạch chân đỏ",
+    "x_end": 1021,
+    "y": 127,
+    "y_end": 198,
+    "underline": {
+     "x_end": 1021,
+     "y": 190,
+     "y_end": 198,
+     "height_px": 8,
+     "color": "#F42F45"
+    },
+    "font": "BoldItalic 48px (TIN NÓNG: rộng 243px, bắt đầu x778 ~ mẫu x782) / 32-36px (nhãn chuyên mục dài, căn phải cùng mép x1021)",
+    "note": "Nhãn nằm y<200, cao hơn cụm nút Like/Comment/Share của Reels nên không đè nút."
+   }
+  },
+  "layer2_photo_stage": {
+   "x": 0,
+   "y": 305,
+   "width": 1080,
+   "height": 897,
+   "x_end": 1080,
+   "y_end": 1202,
+   "note": "FULL-BLEED tràn viền: KHÔNG bo góc, KHÔNG viền phát sáng, KHÔNG lề hai bên.",
+   "ken_burns": "zoom tuyến tính 1.00 -> 1.07",
+   "photo_crop": "KHÔNG có OpenCV/mediapipe trong VM nên KHÔNG face-detect; dùng center-crop với bias giữ 1/3 trên (cửa sổ crop ở 25% độ dư dọc). Không kéo giãn.",
+   "ribbon": {
+    "x": 759,
+    "y": 351,
+    "x_end": 1080,
+    "y_end": 411,
+    "height": 60,
+    "style": "Hình bình hành đỏ phẳng #F42F45 (cạnh trái chéo), chữ trắng BeVietnamPro-Bold 32px",
+    "breaking": "VTV CUP 2026 (emoji cúp 🏆 trong mẫu KHÔNG render được bằng text Pillow — ribbon chỉ có chữ)",
+    "roundup": "Chuyên mục của từng tin: PHÁP LUẬT / AN TOÀN / KINH TẾ / ĐỐI NGOẠI"
+   },
+   "source_tag": {
+    "text": "Ảnh: {SOURCE_NAME}",
+    "position": "góc dưới-phải BÊN TRONG khung ảnh",
+    "x_end": 1068,
+    "y": 1152,
+    "y_end": 1190,
+    "font": "BeVietnamPro-Regular 26px"
+   }
+  },
+  "layer3_headline_banner": {
+   "x": 0,
+   "y": 1196,
+   "x_end": 1080,
+   "y_end": 1450,
+   "height": 254,
+   "fill": "trắng #FFFFFF (banner phẳng full-width)",
+   "edges": {
+    "left": "vạch chéo đỏ #F42F45 ở mép trái",
+    "right": "vạch chéo xanh #168BFF ở mép phải"
+   },
+   "text": {
+    "x": 70,
+    "x_end": 1010,
+    "color": "navy #0B1736",
+    "font": "BeVietnamPro-ExtraBold",
+    "font_size_px": "80 -> 72 -> 64 -> 56 -> 50 (tự co, tối đa 2 dòng)",
+    "measured_sizes": "breaking 80px, tin1 56px (headline dài nhất), tin2 72px, tin3 64px, tin4 80px",
+    "highlight_colors": [
+     "#168BFF (xanh)",
+     "#F42F45 (đỏ)"
+    ],
+    "highlight_note": "KHÔNG dùng cyan #23D2DB trên nền trắng (sẽ chìm); từ khóa breaking 'vô địch' xanh, tin1/tin2 đỏ, tin3/tin4 xanh."
+   },
+   "note": "Ảnh tràn phủ 6px đầu banner (y1196-1202) nên banner nhìn thấy bắt đầu y1202 — không ảnh hưởng."
+  },
+  "layer4_subs_progress": {
+   "subtitle_pill": {
+    "x": 197,
+    "y": 1620,
+    "x_end": 885,
+    "y_end": 1709,
+    "width": 688,
+    "height": 89,
+    "fill": "navy tối (10,20,50) opacity ~88%, bo góc 20px, KHÔNG vạch đỏ",
+    "note": "Pill vẽ THEO TỪNG CUE trong ASS (vector rounded-rect), không vẽ sẵn trong base frame: cue 1 dòng -> y1620-1709 đúng mẫu; cue 2 dòng -> pill cao lên trên tới y1569-1709 (140px)."
+   },
+   "subtitles": {
+    "font": "BeVietnamPro ExtraBold 48px",
+    "note_font": "48px là cỡ chữ phụ đề của chính ảnh mẫu; 64px của V3 không nhét vừa pill 688px. Đo được: breaking 9 cue 1 dòng / 15 cue 2 dòng; roundup 6 cue 1 dòng / 17 cue 2 dòng; 0 cue 3 dòng.",
+    "max_words_per_cue": "5-7",
+    "min_words_last_cue": 3,
+    "style": "BorderStyle 1 (không hộp riêng — pill là nền), viền 3px + bóng đổ 2, từ khóa VÀNG #F59E0B (như mẫu), từ đang đọc (karaoke) vàng",
+    "margins": {
+     "MarginL": 213,
+     "MarginR": 211,
+     "MarginV": "theo số dòng: 1 dòng -> 226, 2 dòng -> 223 (căn giữa dọc trong pill)"
+    },
+    "rule": "Không gom nhóm từ qua ranh giới block. Không tràn khỏi pill.",
+    "libass_quirk": "QUAN TRỌNG — libass (ffmpeg subtitles filter) vẽ Be Vietnam Pro bị nén ngang đúng 0.649x (đo 15/11/2026: 48px -> 504px thay vì 776px như Pillow/drawtext; 64px ở V3 -> 672px thay vì 1035px; drawtext/FreeType vẽ đúng nên đây là lỗi riêng của libass, không phải font). Renderer bù bằng ScaleX=154 (= 100/0.649) trong ASS Style Default — KHÔNG bỏ ScaleX này khi render lại, nếu không chữ sẽ hẹp lại và pill tính theo số dòng sẽ sai (cue 2 dòng bị vẽ thành 1 dòng, pill thừa khoảng trống phía trên). LƯU Ý THỨ 2 — libass coi 2 cue phụ đề CHỒNG THỜI GIAN dù chỉ 0.02s là va chạm và đẩy cue sau lên cao ~100px trong SUỐT thời lượng cue (vd tin3 'Hà Nội xóa tên Trịnh Văn' bị đẩy lên y1564, nằm trên pill). Renderer đã sửa: clamp end của mỗi cue về start của cue kế (không overlap)."
+   },
+   "progress_bar": {
+    "x": 87,
+    "y": 1724,
+    "x_end": 993,
+    "y_end": 1736,
+    "height_px": 12,
+    "width": 906,
+    "gap_px": 10,
+    "done_color": "#F42F45 (đỏ)",
+    "upcoming_color": "xám #5A6B84",
+    "rule": "Chia N đoạn theo số tin; kết thúc đúng lúc Outro hiện ra. Không nướng thanh scrubber/player UI vào video."
+   },
+   "below_banner_bg": "Navy trơn + texture nhẹ của bg_plain_navy (KHÔNG vẽ quả cầu số AI như nền mẫu)."
+  },
+  "mascot_outro": {
+   "cta": "THEO DÕI NHỊP TIN 24H",
+   "schedule_line": "12h00 & 20h00 mỗi ngày",
+   "rule": "Giữ nội dung V3 (mascot Đạt ngay giây đầu outro + CTA + dòng 12h00 & 20h00) nhưng trình bày broadcast: CTA phẳng (bo góc 16, không phải pill tròn), cột full-width x52-1023, nền navy trơn, logo 357px, pill phụ đề theo cue (narration outro không còn bị cắt phải như V3).",
+   "note": "Khung 12h/20h là TEXT outro theo đề xuất của Olivia — KHÁC lịch đăng cũ; KHÔNG tự đổi lịch đăng/cron. Chờ Olivia chốt lịch."
+  },
+  "sync_lock_v3_1": {
+   "rule": "Giữ nguyên V3: mốc chuyển cảnh = audio_start của block mới - 0.25s; tính abs_start trực tiếp từ mốc audio. Gate: T_first >= dứt-tiếng-thật (dung sai 1 frame 33ms) và T_full <= audio_start + 100ms. Đo bằng frame 30fps + silencedetect, xem scripts/measure_sync.py (measure(vkey, 'v3.1')).",
+   "v3_1_measured": "xem output/videos/2026-11-15-*-v3.1/sync_report.json (đo lại sau render)."
+  },
+  "v3_vs_v3_1": {
+   "top_band": "V3: logo 340px (60,55) + badge pill 330w -> V3.1: logo 357px (81,125) + nhãn nghiêng trắng gạch chân đỏ, căn phải x1021",
+   "photo_stage": "V3: (60,405,850,885) bo góc + viền cyan -> V3.1: (0,305,1080,897) full-bleed, không bo góc, không viền + ribbon sự kiện",
+   "headline": "V3: hộp navy y145-385 chữ trắng -> V3.1: banner trắng y1196-1450 chữ navy, vạch chéo đỏ/xanh",
+   "subtitles": "V3: hộp opaque 64px y1320-1520 x60-910 -> V3.1: pill 48px theo cue x197-885 y1620-1709 (2 dòng -> y1569)",
+   "progress_bar": "V3: x60-910 y1565 trắng/cyan 8px -> V3.1: x87-993 y1724-1736 đỏ/xám 12px"
+  }
+ },
+ "broadcast_frame_v3_2": {
+  "note": "V3.2 LABEL + SUBTITLE FIX (15/11/2026, Olivia: V3.1 'chua duoc hoan thien lam nhu cai nhan ten' + phu de 'hoi kho doc'). Chi sua nhan + phu de — audio/sync (ScaleX=154 + clamp end cue)/Ken Burns/headline/progress/outro GIU NGUYEN nhu V3.1. Code: scripts/composite_v3_2.py; asset builder nhan: scripts/build_labels_v3_2.py. Frame test nhan: output/videos/2026-11-15-breaking-v3.1/stills/v3_2_label_test_breaking.png va ...-roundup-v3.1/stills/v3_2_label_test_tin1.png. DA RENDER video final 15/11 toi: output/videos/2026-11-15-breaking-v3.2/final.mp4 (45.60s) va output/videos/2026-11-15-roundup-v3.2/final.mp4 (41.50s), 1080x1920 30fps H.264 CRF 18 AAC; sync do lai 9/9 PASS; xem output/v3.2-report-2026-11-15.md.",
+  "subtitles": {
+   "problem_v3_1": "48px, pill hep 688px (x197-885), chunk co dinh toi da 7 tu/cue -> breaking 15/24 cue 2 dong, roundup 17/23 cue 2 dong; chu nho, pill hep, kho doc. Olivia: 'cai sub hoi kho doc'.",
+   "font": "BeVietnamPro ExtraBold 60px (muc tieu 56-60px; chon 60px = co lon nhat van 1 dong sau khi do chieu rong that)",
+   "pill": {
+    "x": 60,
+    "y": 1605,
+    "x_end": 1020,
+    "y_end": 1709,
+    "width": 960,
+    "height": 104,
+    "padding_x_px": 24,
+    "fill": "navy (10,20,50), alpha 0x10 = 94% opaque (V3.1: 0x20 = 87.5%)",
+    "corner_radius_px": 20,
+    "note": "Pill rong het co cho phep (x60-1020, theo pill mau image-2); day pill y1709 GIU NGUYEN nhu V3.1; pill cao len tren (y1605) chu khong xuong duoi (thanh tien trinh y1724). Pill ve THEO TUNG CUE trong ASS (vector rounded-rect), khong ve san trong base frame."
+   },
+   "wrap_width_px": 912,
+   "margins": {
+    "MarginL": 84,
+    "MarginR": 84,
+    "MarginV": 227
+   },
+   "line_height_px": 72,
+   "outline_shadow": "Outline 4 + Shadow 2 (V3.1: 3 + 2)",
+   "highlight": "Tu khoa vang #F59E0B; tu dang doc (karaoke) vang; chu trang #FFFFFF",
+   "chunking": "CHUNK THEO CHIEU RONG THAT (width-aware), thay cho chunk co dinh theo so tu: toi da 5 tu/cue VA chieu rong do bang Pillow (BeVietnamPro ExtraBold 60px) <= 912px. Ly do: tu tieng Viet rong khac nhau rat lon — cue 5 tu 'khong, Singapore mot khong. Minh' do 986px o 56px nen cap 5 tu + pill 960px VAN chua du; can do rong that moi dam bao 1 dong. Quy tac V3 giu: cum cuoi >= 3 tu (keo tu xuong tu cue truoc CHI KHI cue cuoi van vua wrap; neu khong vua thi giu cum cuoi ngan — van 1 dong). Khong gom tu qua ranh gioi block/segment.",
+   "measured_widths_px": {
+    "method": "Pillow ImageFont.getlength(BeVietnamPro-ExtraBold, size) — bang chieu rong render that vi libass ScaleX=154 khoi phuc dung chieu rong glyph (quirk 0.649x, xem broadcast_frame_v3_1). Khong doan.",
+    "fixed_7_words_56px": "cue dai nhat breaking 1222px, roundup 1095px — vuot xa wrap 912px",
+    "fixed_5_words_56px": "cue dai nhat breaking 986px ('khong, Singapore mot khong. Minh') — VAN vuot wrap 912px; roundup 768px",
+    "width_aware_60px_wrap912": "breaking 33 cue (theo block), roundup 31 cue; dai nhat 897px / 823px; 0 cue vuot wrap; 0 cum cuoi < 3 tu",
+    "as_rendered_ass": "breaking 34 cue (chia theo segment), roundup 35 cue; cue dai nhat thuc te trong file ASS 880px ('Phan thuong: mot tram nghin', breaking impact) / 795px (roundup tin2); 0 cap cue overlap; MarginV 227 tat ca cue",
+    "hook_breaking": "'Phut 48, san Pleiku nhu no tung.' (7 tu) = 906px o 56px (vua wrap 912) nhung 971px o 60px -> o 60px phai tach 2 cue ('Phut 48, san Pleiku nhu' + 'no tung. ...'); chon 60px vi chu TO nhat, chap nhan cau hook tach 2 cue lien tiep"
+   },
+   "contrast": {
+    "method": "WCAG luminance contrast ratio, tinh tu mau RGB that",
+    "white_on_pill": "18.12:1 (WCAG AAA, nguong 7:1)",
+    "yellow_F59E0B_on_pill": "8.44:1 (WCAG AAA)",
+    "worst_case_pill_over_pure_white_photo": "trang 15.7:1, vang 7.31:1 (van AAA; pill 94% dac nen anh sang ben duoi gan nhu khong lot qua)",
+    "note": "Vung pill (y1605-1709) nam tren nen navy, DUOI khung anh (anh ket thuc y1202) va DUOI banner — anh sang (san co, hien truong ban ngay) khong nam truc tiep sau chu; do doc thuc te phu thuoc pill dac + co chu + tuong phan chu/pill. Da xem mat tren ca 5 story + outro (xem bao cao V3.2)."
+   },
+   "verification": "174 frame lay mau moi 0.5s tren ca 2 video final: 0 cue 2 dong, 0 chu tran khoi pill (band chu 36-44px, nam gon trong pill y1605-1709); 8 stills moc: band chu 36-44px, 0 hang chu tren dinh pill.",
+   "sync_unchanged": "Chi doi cach chunk/render phu de, khong doi timing: audio + moc chuyen canh giu nguyen; sync do lai 9/9 PASS (xem sync_report.json trong thu muc v3.2)."
+  },
+  "logo": {
+   "file": "branding/frames/logo_lockup_v3_2.png",
+   "x": 81,
+   "y": 125,
+   "width_px": 443,
+   "height_px": 77,
+   "ratio": 5.75,
+   "measured_sample": {
+    "icon_blue": "x84-177 y130-197",
+    "text_white": "x187-382",
+    "pill_red": "x393-521 y134-188"
+   },
+   "measured_v3_2": {
+    "icon_blue": "x87-173 y130-196",
+    "pill_red": "x396-517 y134-187"
+   },
+   "style": "Icon hinh binh hanh nghieng (rounded rect + shear), chu NHIP TIN BeVietnamPro-BoldItalic 44px trang (rong 195px), pill 24H do #F42F45 nghieng bo tron. Ve lai tu dau — KHONG keo gian asset cu (681x147, ti le 4.63)."
+  },
+  "hot_label": {
+   "text": "TIN NÓNG",
+   "font": "BeVietnamPro-BoldItalic 44px",
+   "text_white_measured": "x799-1014 y125-169 (mau x797-1016 y126-168)",
+   "x_end": 1016,
+   "underline": {
+    "x": "781-1004",
+    "y": "179-185",
+    "note": "Dich trai 12px so voi chu, nhu mau (mau x785-1004). V3.1 de y190-198, thap hon 11px."
+   }
+  },
+  "ribbon": {
+   "x": 759,
+   "y": 351,
+   "x_end": 1080,
+   "y_end": 411,
+   "style": "Gradient toi 3 diem do tren anh mau: #1C0A2E (navy-tim) -> #4A1745 (tim) -> #A8121F (do sam), vien sang tren 2px. Luu y: mau that o phai la do sam chu khong phai tim sam nhu mo ta gon trong brief.",
+   "breaking": {
+    "text": "VTV CUP 2026",
+    "font": "BeVietnamPro-Bold 28px",
+    "trophy": "vector vang #FFD34D tu ve (bowl + 2 quai + stem + base), 41x44 tai x786 y358; text trang x840-1042 (mau: cup x792-833, text x841-1038). Cup mau goc la bac-trang voi chan vang — V3.2 dung cup VANG theo brief. NotoColorEmoji co glyph U+1F3C6 (render duoc o strike 109 trong test) nhung CBDT phu thuoc strike-size, mo khi scale nen dung vector.",
+    "note": "Nhom cup+text lech trai 14px so voi tam ribbon, nhu mau (padding phai 42px)."
+   },
+   "roundup": {
+    "text": "Chuyen muc tung tin (PHAP LUAT / AN TOAN / KINH TE / DOI NGOAI)",
+    "style": "Cung gradient toi, CHI CHU trang, KHONG cup — cup tren tin phap luat/kinh te la sai ngu canh; khong co icon AN TOAN / DOI NGOAI (chi co icon phap_luat/kinh_te/the_thao...), dung icon lech lac cho 2/4 tin se thieu nhat quan."
+   }
+  },
+  "source_tag": {
+   "text": "Ảnh: {SOURCE}",
+   "position": "x862-1054 y1116-1163 (khop CHINH XAC mau do duoc)",
+   "font": "BeVietnamPro-Regular 28px, chu trang, nen den alpha 170, bo 8px",
+   "note": "V3.1 de y1152-1190 (thap hon 27px), x_end 1068, 26px, chu #C8DCFF."
+  },
+  "remaining_non_label_diffs": "(ngoai pham vi V3.2, ghi de worker sau biet) Nen top-band mau co hinh cheo xanh nhat o goc tren-trai, V3.1/V3.2 dung navy tron; crop anh mau zoom gan hon (cau thu lon hon) so voi crop V3.1; phu de do worker phu de xu ly."
+ },
+ "locked_assets": {
+  "logo_lockup": {
+   "file": "branding/logo_lockup_official.png",
+   "source": "~/workspace/user/media_library/image/ChatGPT_Image_Nov_15__2026__07_44_59_PM-2.png",
+   "sha256": "5f843ac264b213b9e4fe9981abad0ecef91b654f14b99fc912ef9203250bcb3b",
+   "size_px": [
+    1965,
+    397
+   ],
+   "aspect_ratio": 4.95,
+   "locked_date": "2026-11-15",
+   "locked_by": "Olivia",
+   "note": "Lockup 'N NHIP TIN 24H' (icon xanh + band navy + pill do 24H). Da lam sach vet do lam tam trong vung trong suot (noise alpha 1-6, RGB do) bang cach zero moi pixel ngoai than lockup + vien AA 2px, giu nguyen pill 24H/chu/icon; trim le trong suot. Ti le 4.95, KHAC ti le lockup ve lai V3.2 (443x77 = 5.75) — dat rong 443px thi cao 90px (khong ep 77px, khong bien dang)."
+  },
+  "badge_tin_nong": {
+   "file": "branding/badge_tin_nong_official.png",
+   "source": "~/workspace/user/media_library/image/ChatGPT_Image_Nov_15__2026__07_45_00_PM-3.png",
+   "sha256": "48695a946122d98f65263f5aff9114b052ea9a30b2b8dfcc900b166a2902239c",
+   "size_px": [
+    2038,
+    419
+   ],
+   "aspect_ratio": 4.86,
+   "locked_date": "2026-11-15",
+   "locked_by": "Olivia",
+   "note": "Pill do bong (gloss) chu trang 'TIN NONG'. Da lam sach pixel la ngoai than pill + vien AA 2px, trim le trong suot. Chieu cao hien thi de xuat 60px (rong ~292px), dat top-right, mep phai x1021."
+  },
+  "background": {
+   "file": "branding/background_official.png",
+   "source": "~/workspace/user/media_library/image/ChatGPT_Image_Nov_15__2026__07_44_57_PM-1.png",
+   "sha256": "dbc8f7457e9ba1c99ae9f87225752fdae67ee0a050061c7b0a5b424656a4bc0a",
+   "size_px": [
+    1080,
+    1920
+   ],
+   "aspect_ratio": 0.5625,
+   "locked_date": "2026-11-15",
+   "locked_by": "Olivia",
+   "note": "Nen navy, qua cau so cham o nua duoi, vet sang do/xanh cheo. Upscale 941x1672 -> 1080x1920 (1.148x) bang LANCZOS, khong crop; da kiem tra mat: khong mo/vo, khong banding, cham qua cau van ro."
+  },
+  "rule": "KHONG ve lai / thay the / sua 4 asset nay neu Olivia khong yeu cau. Moi video V3.4+ dung dung 4 file nay. Kiem tra sha256 khi nghi ngo file bi thay.",
+  "headline_banner": {
+   "file": "branding/headline_banner_official.png",
+   "source": "~/workspace/user/media_library/image/image-4.png",
+   "sha256": "b7184b692d9e1796cddaeec72f16b46ec3bcbdbbbfb9fc5483bc6227b4bba6bc",
+   "size_px": [
+    2025,
+    450
+   ],
+   "aspect_ratio": 4.5,
+   "locked_date": "2026-11-15",
+   "locked_by": "Olivia",
+   "note": "Banner tieu de hinh binh hanh do Olivia thiet ke (vach cheo do trai + xanh phai, o trang giua). Da lam sach: trim alpha<8 -> 0 (40878 px, gom bui den alpha 1-7), despeckle alpha 8..127 xa than (456 px); giu vien AA, top glow va bottom glow spill. Crop content bbox (60,140,2085,590) tu source 2172x724. So do day du: output/v3.4-qa/banner_geometry.json. Dat 1080x240 tai (0,1203); tieu de dien theo luat banner_geometry.json (auto-fit 76->48, moi dong can theo row-center rieng)."
+  }
+ },
+ "broadcast_frame_v3_3": {
+  "note": "V3.3 PHU DE NGUYEN CAU + FALLBACK 2 DONG + 3 DONG (15/11/2026, Olivia: V3.2 phu de 'dang bi bop chieu dai chu' do libass ScaleX=154 nen ngang glyph). Chi sua phu de + dung asset khoa - audio/sync (timeline V3)/Ken Burns/headline/banner/ribbon cup VANG/progress/outro/giong vdc_2561 GIU NGUYEN nhu V3.2. Code: scripts/composite_v3_3.py; bang cue: output/v3.3-cue-table.json; QA full: output/v3.3-qa/. Render FULL xong 15/11/2026: breaking final.mp4 45.60s + roundup final.mp4 41.50s, 1080x1920 30fps H.264 CRF18 AAC, 28/28 cue vua (0 blocker), sync do lai 9/9 PASS tren video full.",
+  "principle": "1 cau = 1 cue, NGUYEN CAU tuyet doi: khong tach cau giua chung (ke ca tai dau phay), khong tach tu, khong ScaleX/nen ngang, khong xuong duoi 48px.",
+  "subtitles": {
+   "engine": "Pillow drawtext -> overlay PNG trong suot theo tung cue, ffmpeg overlay enable='between(t,...)'. Khong con libass text (ASS chi con thanh tien trinh vector). Pixel drawtext CHINH LA pixel do (WYSIWYG).",
+   "font": "Be Vietnam Pro ExtraBold; 1 dong: thang 60->56->52->48px, co lon nhat vua pill thang; 2 dong: 52px roi 48px; 3 dong: 52px roi 48px. Do bang Pillow getlength that.",
+   "wrap_2line": "Chi khi cau khong vua 1 dong o 48px: ngat tai khoang trang, chon diem ngat can 2 dong cho deu (thu MOI diem ngat, lay max-line nho nhat — toi uu, khong doan). Cau van la 1 cue duy nhat, chi hien thi tren 2 dong.",
+   "pill": {
+    "x": 40,
+    "x_end": 1040,
+    "y_1line": 1605,
+    "y_end": 1709,
+    "height_1line": 104,
+    "y_2line_52px": 1540,
+    "height_2line_52px": 169,
+    "y_2line_48px": 1545,
+    "height_2line_48px": 164,
+    "rule": "Pill chi cao len TREN, day co dinh y1709; dinh 2 dong y1540/y1545 (cach banner >=90px), dinh 3 dong y1475 @52px (cach banner 25px) / y1485 @48px (cach banner 35px); khong lan thanh tien trinh y1724. Banner trang ket thuc y1450.",
+    "fill": "navy (12,19,35), alpha 240/255 = 94% dac",
+    "corner_radius_px": 20,
+    "red_bar": "x76-88, #FB3A3D, keo dai theo chieu cao pill (inset tren 18px / duoi 19px); RIENG cue tin3 pill noi: vach x27-39",
+    "text": "trang #FFFFFF toan bo (bo highlight vang V3.2), can giua x564 (tam [vach do, mep phai pill]), ink can giua doc theo textbbox that",
+    "inner_width_px": 952,
+    "line_height_factor": 1.25,
+    "y_3line_52px": 1475,
+    "height_3line_52px": 234,
+    "y_3line_48px": 1485,
+    "height_3line_48px": 224
+   },
+   "measured_result": {
+    "total_cues": 28,
+    "fit_1line": 12,
+    "fit_2line": 12,
+    "fit_3line": 4,
+    "blocker": 0,
+    "breaking": {
+     "cues": 14,
+     "1line": 5,
+     "2line": 8,
+     "3line": 1
+    },
+    "roundup": {
+     "cues": 14,
+     "1line": 7,
+     "2line": 4,
+     "3line": 3
+    },
+    "fit_2line_52px": 10,
+    "fit_2line_48px": 2,
+    "fit_3line_52px": 3,
+    "fit_3line_48px_wide_pill": 1,
+    "three_line_cues": [
+     {
+      "video": "breaking",
+      "block": "context",
+      "font_px": 52,
+      "max_line_px": 719.8,
+      "pill": "x40-1040 y1475-1709"
+     },
+     {
+      "video": "roundup",
+      "block": "tin1",
+      "font_px": 52,
+      "max_line_px": 832.8,
+      "pill": "x40-1040 y1475-1709"
+     },
+     {
+      "video": "roundup",
+      "block": "tin2",
+      "font_px": 52,
+      "max_line_px": 830.1,
+      "pill": "x40-1040 y1475-1709"
+     },
+     {
+      "video": "roundup",
+      "block": "tin3",
+      "font_px": 48,
+      "max_line_px": 1001.9,
+      "pill": "x16-1064 y1485-1709 (wide, inner 1016)"
+     }
+    ],
+    "verify": "Do pixel that tren 33 overlay cue + 9 still video full: pill 1 dong y1605-1709, 2 dong y1540/y1545-1709, 3 dong y1475-1709 (@52px) / y1485-1709 (@48px, pill noi); vach do x76-88 (tin3 x27-39); ink nam gon trong pill, 0 px trang ngoai pill, 0 px trang trong khoang cach banner-pill; 0 chu tren vach do (overlay); 0 cue tach cau; font nho nhat 48px; 0 ScaleX. Side-by-side vs anh 1: khop phong cach (pill navy, vach do, chu trang).",
+    "sync_measured_full_video": "9/9 PASS (scripts/measure_sync.py, ver v3.3): breaking 5/5 + roundup 4/4, chi tiet trong output/v3.3-report-2026-11-15.md va sync_report.json moi video."
+   },
+   "known_limit": {
+    "blockers_2line": "RESOLVED 15/11/2026 — 4 cau blocker 2 dong da vua nho fallback 3 dong theo quyet dinh coordinator (3 cau @52px pill chuan, 1 cau tin3 @48px pill noi x16-1064). Khong con blocker; renderer gate 3 dong van giu (cau khong vua ca 3 dong @48px se bi tu choi, khong tach/khong ep font/khong nen ngang).",
+    "previous_2line_blockers": [
+     {
+      "video": "breaking",
+      "block": "context",
+      "best_2line_wrap_48px": 979.1,
+      "over_px": 27.1,
+      "resolved": "3 dong @52px, max 719.8px"
+     },
+     {
+      "video": "roundup",
+      "block": "tin1",
+      "best_2line_wrap_48px": 1142.5,
+      "over_px": 190.5,
+      "resolved": "3 dong @52px, max 832.8px"
+     },
+     {
+      "video": "roundup",
+      "block": "tin2",
+      "best_2line_wrap_48px": 1196.0,
+      "over_px": 244.0,
+      "resolved": "3 dong @52px, max 830.1px"
+     },
+     {
+      "video": "roundup",
+      "block": "tin3",
+      "best_2line_wrap_48px": 1483.3,
+      "over_px": 531.3,
+      "resolved": "3 dong @48px pill noi, max 1001.9px <= 1016px"
+     }
+    ],
+    "sync_status": "DA do lai 9/9 PASS tren video full V3.3 (xem measured_result.sync_measured_full_video). Luu y: tin4->outro T_full +100ms — dung nguong PASS (V3.2 la +67ms; lech 1 frame do do luong).",
+    "bar_position_wide_pill": "Vach do pill noi o x27-39 la lua chon cua worker render (quyet dinh coordinator khong dinh vi tri vach ngang cho pill noi); giu nguyen tac mau: chu khong bao gio de len vach. Neu coordinator muon vach x52-64 (inset 36px nhu pill chuan) thi chu se de len vach (434px trang) — can quyet lai."
+   },
+   "wrap_3line": "Chi khi cau khong vua 1 dong o 48px va khong vua 2 dong o 48px: ngat tai khoang trang, chon cap diem ngat can 3 dong cho deu (thu MOI cap diem ngat, lay max-line nho nhat — toi uu DP, khong doan). Cau van la 1 cue duy nhat, chi hien thi tren 3 dong; pill cao len tren, day co dinh y1709.",
+   "wide_pill": "NGOAI LE 1 cue duy nhat — roundup/tin3 (28 tu): pill noi x16-1064, padding 16px/ben, inner 1016px, chu can giua x540; 3 dong @48px, max-line 1001.9px (du 14.1px). Vach do x27-39 (meo phai = mep trai dong rong nhat x39) de khong chu nao de len vach (vach o x52-64 se co 434px trang tren vach — da do o ban render dau, da sua). Cac cue khac giu pill x40-1040, inner 952px."
+  },
+  "locked_assets_used": [
+   "logo_lockup_official.png (443px rong, x81-524, top y125, cao ~90px, ti le 4.95 — KHONG ep 77px)",
+   "badge_tin_nong_official.png (cao 60px, top y130, mep phai x1016 — do that tren still: x725-1014 y131-188)",
+   "background_official.png (nen qua cau navy 1080x1920)"
+  ],
+  "unchanged_from_v3_2": [
+   "ribbon cup VANG (cho Olivia chon vang/bac-trang)",
+   "giong vdc_2561",
+   "audio V3 tai dung nguyen ven (symlink audio tu thu muc v3)",
+   "Ken Burns",
+   "headline banner",
+   "progress bar",
+   "outro + mascot TIN"
+  ]
+ },
+ "broadcast_frame_v3_4": {
+  "note": "V3.4 DO NET (15/11/2026, Olivia: V3.3 'chat luong chu co ve bi mo' — dau i/o khong sac, tag nguon nho mem, anh cau thu hoi mem). CHI doi cach render cho net — KHONG doi noi dung, vi tri, co chu, mau sac, audio, timing/sync (audio V3 tai dung nguyen ven, cue timing tu timeline.json nhu V3.3). Code: scripts/composite_v3_4.py; bang cue: output/v3.4-cue-table.json; QA: output/v3.4-qa/. CHI render Breaking (Olivia duyet test truoc, chua render roundup).",
+  "principle": "Chu/vector ve o 2x supersample (2160x3840) roi downscale LANCZOS 1 lan + UnsharpMask BAT BUOC (radius 1, percent 120, threshold 2) — 2x tran (khong USM) do MEM HON 1x truc tiep (-22% LapVar, do FreeType hinting snap 1x); chi 2x + USM moi net hon 1x (+31% LapVar doi chung cung co chu). Khong ScaleX, khong nen ngang, khong xuong duoi 48px.",
+  "text_sharpness": {
+   "engine": "Moi layer chu/vector Pillow (headline banner, phu de, tag nguon, ribbon, hot label, outro) ve o 2160x3840 (SS=2) roi down2() = LANCZOS + UnsharpMask(r1, p120, t2) ve 1080x1920. Do layout (wrap, fit) van do o 1x — line-break, vi tri, co chu KHONG doi.",
+   "subtitle": "Giu nguyen V3.3: 1 cau = 1 cue, thang 60->56->52->48px, fallback 2 dong roi 3 dong, pill x40-1040 day y1709."
+  },
+  "photo_sharpness": {
+   "crop": "LANCZOS + UnsharpMask nhe sau crop (radius 2, percent 70, threshold 3) + JPEG q95 (was q92).",
+   "ken_burns_cap": "Cap theo cover_scale that: <=1.15 -> zoom toi da 1.07; <=1.30 -> 1.03; >1.30 -> 1.00 (khong zoom, dung format thay zoompan). Breaking: u23_minh_tam 1.050 -> 1.07, u23_piggyback 1.121 -> 1.07, u23_team_cup 1.329 -> 1.00, u23_celebration_group 1.374 -> 1.00, u23_celebration 1.869 -> 1.00. Mat hieu ung Ken Burns tren 3/5 anh — danh doi co chu y theo task.",
+   "background": "Dung thang background_official.png 1080x1920, KHONG resize trong render (assert size)."
+  },
+  "encode": {
+   "crf": 16,
+   "passes": "CRF 16 ca 2 pass (segment veryfast + assemble medium), was CRF 18.",
+   "note": "CRF16 chi tang net segment +0-1% (do A/B); gia tri chinh la du dia cho pass assemble encode lan 2."
+  },
+  "headline_banner": {
+   "file": "branding/headline_banner_official.png",
+   "asset_size_px": [
+    2025,
+    450
+   ],
+   "geometry": "output/v3.4-qa/banner_geometry.json (nguon: ~/workspace/user/media_library/image/image-4.png 2172x724 RGBA). Crop content bbox (60,140,2085,590) -> scale dong nhat 0.53333 -> 1080x240 dat tai (0,1203), y_end 1443, nam giua slot y1196-1450 (cach pill 3 dong toi thieu 25px).",
+   "text_rule": "Toi da 2 dong, auto-fit 76px buoc -2 xuong floor 48px; moi dong can giua theo row-center RIENG cua no (tam hinh binh hanh lech trai theo y: x_center(y)=-0.4155*y+1279.15 toa do source); inner width moi dong = white width tai y dong do tru 24 asset px moi ben; line-height 1.2; chu ve rieng 2x supersample + USM, khong lay chu tu asset. Neu khong vua o 48px: can lai line split; van khong vua thi rut ngan headline (khong xuong duoi 48px, khong nen ngang).",
+   "breaking_fit": "74px (76px FAIL: line2 859px > inner 848px). Line1 'U23 Viet Nam vo dich' center (588.5,1276.9) x[183,994]; line2 'Gia Lai VTV Cup 2026' center (551.6,1365.7) x[134,970]; clearance moi dong >=19px khoi vach do/xanh. Tu khoa 'vo dich' mau xanh #168BFF, con lai navy #0B1736 (cho Olivia/coordinator chot — xem open points).",
+   "trade_off": "Headline breaking 80px (V3.3) -> 74px (V3.4) vi white-field inner ~848px hep hon zone cu 940px. Do net headline thuc te ~ngang V3.3 (tight-ink +5.4%) nhung dau chuan hinh hoc 2x hon. Muon chu to hon thi phai noi white-field — khong phai viec renderer."
+  },
+  "measured_result_breaking_full_video": {
+   "file": "output/videos/2026-11-15-breaking-v3.4/final.mp4",
+   "duration_s": 45.6,
+   "format": "1080x1920 30fps H.264 CRF16 AAC, decode toan file OK",
+   "size_bytes": 12245598,
+   "size_vs_v3_3": "-8.8% (V3.3: 13430084 B). NHO HON du CRF16 — trai du doan A/B segment (+36.7%): Ken Burns cap lam 3/5 anh dung yen -> it chuyen dong -> nen tot hon, bu dap CRF16. So lieu that do tren video full, khong phai du doan.",
+   "cues": "14 cau: 5 vua 1 dong, 8 vua 2 dong, 1 vua 3 dong, 0 blocker (giong V3.3).",
+   "sharpness_full_video_frame_t1_0s_lapvar": {
+    "headline_banner_box_70_1210_1010_1440": {
+     "v3_3": 2580.6,
+     "v3_4": 2634.9,
+     "delta_pct": 2.1
+    },
+    "subtitle_pill_40_1605_1040_1709": {
+     "v3_3": 3097.4,
+     "v3_4": 4991.3,
+     "delta_pct": 61.1
+    },
+    "tag_850_1110_1060_1170": {
+     "v3_3": 5461.0,
+     "v3_4": 6859.6,
+     "delta_pct": 25.6
+    },
+    "photo_face_300_400_750_850": {
+     "v3_3": 161.5,
+     "v3_4": 377.6,
+     "delta_pct": 133.8
+    },
+    "logo_81_125_524_215": {
+     "v3_3": 2552.1,
+     "v3_4": 2568.3,
+     "delta_pct": 0.6
+    },
+    "badge_720_125_1020_195": {
+     "v3_3": 2214.0,
+     "v3_4": 2254.6,
+     "delta_pct": 1.8
+    },
+    "tight_ink_headline": {
+     "v3_3": 3544.6,
+     "v3_4": 3735.8,
+     "delta_pct": 5.4
+    },
+    "tight_ink_subtitle": {
+     "v3_3": 5465.5,
+     "v3_4": 8756.9,
+     "delta_pct": 60.2
+    },
+    "tight_ink_tag": {
+     "v3_3": 5461.0,
+     "v3_4": 6859.6,
+     "delta_pct": 25.6
+    },
+    "method": "Laplacian variance (numpy, khong OpenCV), cung box/cung phuong phap nhu bao cao V3.4 A/B (output/v3.4-qa/ab_test_v3_4.py). So lieu day du: output/v3.4-qa/v3.4-vs-v3.3-sharpness.json. Crop so sanh 100%: output/v3.4-qa/crop_compare_{headline,subtitle,face}_v33_vs_v34.png."
+   },
+   "eye_check": "Hook t=1.0s: tieu de nam gon trong o trang banner, khong cham vach do/xanh, khong tran, khong lech doc, dau tieng Viet sac; phu de hook 'Phut 48, san Pleiku nhu no tung.' nguyen cau 1 dong; logo/badge/nen khoa con nguyen; tag 'Anh: Tuoi Tre' doc duoc, net hon han. Tin giua: phu de 2 dong nguyen cau, anh net. Outro: mascot TIN ngay giay dau, CTA + '12h00 & 20h00 moi ngay'. USM anh hoi 'crunchy' o 100% tren toc/da (da biet tu A/B) — o muc xem thuong khong gat; neu Olivia thay gat thi ha crop_photo percent 70->50-60 (1 dong).",
+   "sync_measured_full_video": "5/5 PASS (scripts/measure_sync.py, ver v3.4): hook->context d_first +34ms/d_full +37ms; context->development -17ms/+15ms; development->impact +50ms/+43ms; impact->ending +34ms/+42ms; ending->outro +50ms/+50ms (nguong: d_first >= -33ms, d_full <= +100ms). Timeline-vs-silencedetect <=30ms moi block. Luu y: file narr goc /tmp/nhiptin_v3_audio/breaking-narr.mp3 da mat (tmp ephemeral) — da rebuild lai y het tu phrase mp3 + timeline.json (script output/v3.4-qa/rebuild_narr.py, duration 44.685s khop timeline); so sync V3.4 vs V3.3 lech vai ms do rebuild, cac gate deu PASS thoai mai."
+  },
+  "locked_assets_used": [
+   "logo_lockup_official.png (443px rong, x81-524, top y125, cao ~90px, ti le 4.95)",
+   "badge_tin_nong_official.png (cao 60px, top y130, mep phai x1016)",
+   "background_official.png (nen qua cau navy 1080x1920)",
+   "headline_banner_official.png (2025x450, 1080x240 tai (0,1203), tieu de 74px breaking)"
+  ],
+  "unchanged_from_v3_3": [
+   "audio V3 tai dung nguyen ven (symlink audio/photos tu thu muc v3)",
+   "phu de nguyen cau V3.3 (thang 60->48, fallback 2/3 dong, pill y1605-1709)",
+   "ribbon cup VANG (cho Olivia chon vang/bac-trang)",
+   "giong vdc_2561",
+   "Ken Burns (chi cap theo cover scale — xem photo_sharpness)",
+   "progress bar",
+   "outro + mascot TIN"
+  ],
+  "not_done": "Roundup V3.4 CHUA render — Olivia duyet test Breaking truoc roi moi lam tiep."
+ },
+ "moderation_gate": {
+  "version": "V3.5",
+  "date": "2026-11-15",
+  "status": "DRY-RUN ONLY — khong dang that, khong cron, --live luon bi tu choi cho toi khi Olivia duyet auto-publish + Facebook ket noi",
+  "script": "scripts/moderation_gate.py",
+  "stage": "daily_runner.py --stage moderate (chay sau verify, truoc select)",
+  "lanes": {
+   "HOLD_FOR_HUMAN_REVIEW": "chinh tri VN (lanh dao cap cao Dang/Nha nuoc, chinh quyen, an ninh quoc gia, quoc phong, bien dao, bieu tinh, ton giao, du thao luat tranh cai) HOAC anti-slop (noi dung hoang duong/giat gan phi thuc te). Hanh dong: render draft, ghi log, KHONG dang; Olivia duyet TRONG CHAT Muse (khong Telegram/Zalo — khong co connector).",
+   "AUTO_PUBLISH_IMMEDIATE": "HotScore >= 85 + >=1 bao lon chinh thong (hoac >=2 nguon xac thuc) + KHONG cham tu khoa chinh tri VN + co tu khoa khan cap. Chi ghi log quyet dinh khi dry-run; KHONG dang that.",
+   "SCHEDULED_ROUNDUP": "HotScore 50-84 da xac minh -> luu data/verified_queue.json, build chon top 3-4 tin."
+  },
+  "urgent_keywords": [
+   "an mang",
+   "chay lon",
+   "bao lu",
+   "dong dat",
+   "chien tranh",
+   "gia vang",
+   "gia xang",
+   "doi tuyen viet nam thang",
+   "doi tuyen viet nam thua",
+   "vo dich"
+  ],
+  "major_press": [
+   "VnExpress",
+   "TuoiTre",
+   "ThanhNien",
+   "DanTri",
+   "VTV",
+   "VTCNews",
+   "Reuters",
+   "AP",
+   "TTXVN"
+  ],
+  "audit_log": "data/moderation_audit.jsonl (event_id, hot_score, verified_sources[], political_check_passed, lane, action_taken, published_url=null khi dry-run)",
+  "queue": "data/verified_queue.json",
+  "published_registry": "data/published_registry.json (dedup: khong lam lai event da xuat ban trong 24h)",
+  "review_packet": "data/reports/moderation_review_YYYY-MM-DD.md (3 tin DO de Olivia duyet trong chat)",
+  "test_2026-11-15": {
+   "total_clusters": 201,
+   "red_hold": 3,
+   "green_immediate": 0,
+   "green_roundup": 17,
+   "skipped_unverified": 181,
+   "note": "cao nhat 82.8 < 85 nen khong co xanh khan; To Lam-Hun Sen -> DO; U23 vo dich 82.8 -> ROUNDUP"
+  },
+  "known_gap": "select_stories.py CHUA doc gate — test 15/11: cluster 16 (To Lam, HOLD) van bi chon vao Video 2 Roundup. CAN follow-up: sua select doc verified_queue.json / loai event HOLD truoc khi chay select that. Khong tu sua trong V3.5.",
+  "hotscore_formula": "GIU NGUYEN 0.25V+0.20E+0.20F+0.15C+0.10R+0.10T (E co dinh 50). Cong thuc +30/+30/+40 trong spec khong ap dung duoc vi thieu du lieu FB/Trends thuc."
+ },
+ "page_growth": {
+  "version": "V3.6",
+  "date": "2026-11-16",
+  "page": {
+   "name": "NHỊP TIN 24H",
+   "url": "https://www.facebook.com/profile.php?id=61596744924631",
+   "category": "Trang web tin tức và truyền thông"
+  },
+  "insights_script": "scripts/collect_page_insights.py",
+  "insights_weekly_log": "data/page_insights_weekly.jsonl",
+  "playbook": "GROWTH_PLAYBOOK.md (V1.0, 16/11/2026, cho Olivia duyet)",
+  "reply_system": {
+   "script": "scripts/engagement_replies.py",
+   "mode": "DRAFT_ONLY — chi soan nhap de Olivia duyet trong chat, KHONG tu gui",
+   "auto_send": false,
+   "queue": "data/engagement_queue.json",
+   "audit": "data/engagement_audit.jsonl",
+   "test_live_2026_11_16": "0 bai, 0 comment (Page chua co bai dang)",
+   "test_sample": "6/6 phan loai dung, 4 reply nhap, 1 HOLD, 1 de xuat an"
+  },
+  "page_inbox": "KHONG doc duoc qua facebook-cli — rep tay trong Meta Business Suite. Messenger connector chi lam viec voi tai khoan ca nhan, KHONG dung cho Page.",
+  "draft_posts": "output/growth-posts/ (5 bai nhap, CHUA dang) + templates/engagement_post.md",
+  "avatar_cover": "CHUA upload — cho Olivia duyet brand. File san trong branding/avatar/ + branding/facebook_cover/",
+  "rules": [
+   "KHONG tu dang",
+   "KHONG tu gui reply",
+   "KHONG tao cron khi chua co duyet cua Olivia",
+   "KHONG dung trang ca nhan Nguyen Dat",
+   "KHONG dung Page AI comics (da xoa, dang 30 ngay cho)"
+  ]
+ }
+}

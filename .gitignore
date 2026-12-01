@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+/data/*
+!/data/.gitkeep
+!/data/engagement_sample_comments.json
+/logs/
+/output/
+/reference/
+/scripts/harvest_summary.json
+/branding/mascot/**/media-generation-*.json
+/branding/templates/previews/sample_news.jpg

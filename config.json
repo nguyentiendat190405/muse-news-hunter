@@ -1,0 +1,113 @@
+{
+ "aspect": "9:16",
+ "collect_interval_minutes": 30,
+ "db": "data/news.db",
+ "duration_max_s": 59,
+ "duration_target_s": [
+  35,
+  60
+ ],
+ "facebook": {
+  "auto_publish": false,
+  "connected": false,
+  "connected_since": "",
+  "account": "",
+  "page_id": "",
+  "page_name": "",
+  "page_url": "",
+  "publish_method": "pages posts create (1 MP4 = Reel); pages drafts create for draft",
+  "status": "Connect your own Facebook Page in Muse before enabling publishing."
+ },
+ "format": "MP4 H.264 AAC",
+ "hot_score_bands": {
+  "good": [
+   70,
+   84
+  ],
+  "low": [
+   0,
+   49
+  ],
+  "very_high": [
+   85,
+   100
+  ],
+  "watch": [
+   50,
+   69
+  ]
+ },
+ "hot_score_weights": {
+  "content_potential": 0.15,
+  "engagement": 0.2,
+  "freshness": 0.2,
+  "trust": 0.1,
+  "velocity": 0.25,
+  "vietnam_relevance": 0.1
+ },
+ "images": {
+  "aspect_ratio": "9:16",
+  "policy": "100% REAL press photos only (og:image + <img> >=600px from source articles), in-frame credit 'Anh: {source}'. NO AI images, NO 'ANH MINH HOA' label. Fallback: infographic/data card, never illustration.",
+  "harvester": "scripts/harvest_photos.py",
+  "per_video": 5
+ },
+ "language": "vi",
+ "market": "VN",
+ "platform": "Facebook Reels",
+ "project": "MUSE NEWS HUNTER",
+ "resolution": "1080x1920",
+ "schedule": {
+  "daily_report": "23:00",
+  "video1_build": "09:35",
+  "video1_publish": "11:00",
+  "video1_select": "09:30",
+  "video2_build": "18:05",
+  "video2_publish": "19:30",
+  "video2_select": "18:00",
+  "note": "Approved schedule: Video 1 publish 11:00, Video 2 publish 19:30. Outro text '12h00 & 20h00 moi ngay' is NOT an approved schedule change — do not change publish times without Olivia approval.",
+  "engagement_post": "15:30",
+  "engagement_days_per_week": "3-4"
+ },
+ "sources": {
+  "DanTri": "https://dantri.com.vn/rss/home.rss",
+  "GoogleNewsVN": "https://news.google.com/rss?hl=vi&gl=VN&ceid=VN:vi",
+  "ThanhNien": "https://thanhnien.vn/rss/home.rss",
+  "TuoiTre": "https://tuoitre.vn/rss/tin-moi-nhat.rss",
+  "VTV": "https://vtv.vn/rss/home.rss",
+  "VnExpress": "https://vnexpress.net/rss/tin-moi-nhat.rss",
+  "VTCNews": "https://vtcnews.vn/rss/tin-moi-nhat.rss"
+ },
+ "state": "data/state.json",
+ "timezone": "Asia/Ho_Chi_Minh",
+ "tts": {
+  "cli": "/opt/hatch/bin/tts",
+  "language": "vi",
+  "speed": 102,
+  "speed_max": 105,
+  "voice": "avocado_v2:vdc_2561",
+  "voice_name": "Tender Cushion (male, warm)",
+  "voice_status": "PENDING Olivia final choice after listening to voice samples (10 files). Fallback: 3494 speed 102. NOTE: no native Northern Vietnamese voice exists in the TTS catalogue (1218 voices = 1203 en + 15 fr, 0 vi) — do NOT claim a 'chuan VTV24' voice."
+ },
+ "verify": {
+  "breaking_min_independent_sources": 2
+ },
+ "video": {
+  "fps": 30,
+  "render": "sequential_segments",
+  "renderer": "scripts/composite_v3_4.py",
+  "crf": 16,
+  "subtitle_engine": "Pillow overlay (NOT libass — libass squeezes text 0.656x)",
+  "subtitle_font_size": 60,
+  "subtitle_font_size_rule": "whole sentence per cue, shrink 60->56->52->48px to fit one line; min 48px; never split a sentence mid-way, never squeeze width"
+ },
+ "videos_per_day": 2,
+ "sources_note": "VietnamNet removed 15/11/2026: no public RSS found (404 + no autodiscovery on homepage). VTV fixed to /rss/home.rss (verified 200, 60 items). V3.5 15/11/2026: VTCNews added (https://vtcnews.vn/rss/tin-moi-nhat.rss, verified 200, 100 items, confirmed by homepage RSS autodiscovery; vtc.vn/rss/home.rss is corporate HTML, NOT a feed). Reuters excluded (rssFeed/* all HTTP 401, no open access). AP excluded (apnews.com/rss HTTP 403 Cloudflare block, no public RSS).",
+ "standard": "V3.4 LOCKED 2026-11-15 — see SKILL.md (CHUAN SAN XUAT DA KHOA). Do not change layout/assets/voice/subtitles without Olivia approval.",
+ "posting_limits": {
+  "max_posts_per_day": 3,
+  "min_spacing_hours": 3,
+  "max_scheduling_days_ahead_new_page": 3,
+  "decided_by": "Muse, per Olivia delegation 2026-11-16",
+  "note": "2 Reels/day (11:00, 19:30) + max 1 engagement post/day (15:30) on 3-4 days/week. Hard cap 3 posts/day. Never 2 posts at once, never identical reposts, no engagement bait, max 3 hashtags, no outbound links. See GROWTH_PLAYBOOK.md section 8."
+ }
+}
